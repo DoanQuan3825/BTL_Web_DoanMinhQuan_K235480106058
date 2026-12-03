@@ -124,12 +124,12 @@ server {
 ```
 
 <!-- Ảnh chụp Full-screen cấu hình Public Hostnames trên Cloudflare Zero Trust -->
-![alt text](image.png)
+![alt text](anh/image.png)
 
 <!-- Ảnh chụp Full-screen trình duyệt truy cập Website 1 qua tên miền phụ thật (hiển thị rõ URL và Taskbar) -->
-anh/7.png
+![alt text](anh/7.png)
 <!-- Ảnh chụp Full-screen trình duyệt truy cập Website 2 qua tên miền phụ thật (hiển thị rõ URL và Taskbar) -->
-![alt text](8.png)
+![alt text](anh/8.png)
 
 ---
 
