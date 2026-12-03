@@ -151,7 +151,7 @@ server {
 Khởi tạo dịch vụ cơ sở dữ liệu MariaDB (`mariadb_k235480106058`) với cơ sở dữ liệu `btl_web` và quản trị dữ liệu thông qua giao diện web phpMyAdmin (`phpmyadmin_k235480106058`).
 
 <!-- Ảnh chụp Full-screen giao diện quản trị phpMyAdmin / MariaDB -->
-![Minh chứng cơ sở dữ liệu MariaDB trên phpMyAdmin](images/bt2_phpmyadmin_mariadb.png)
+![alt text](9.png)
 
 ---
 
