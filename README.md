@@ -25,8 +25,8 @@ docker --version && docker compose version
 ```
 
 <!-- Chụp toàn màn hình (Full-screen) hiển thị URL/Terminal + Taskbar ngày giờ hệ thống, kéo thả ảnh trực tiếp vào khung soạn thảo README trên GitHub để thay thế dòng dưới -->
+![alt text](anh/1.png)
 
-![alt text](1.png)
 
 ---
 
@@ -151,7 +151,7 @@ anh/7.png
 Khởi tạo dịch vụ cơ sở dữ liệu MariaDB (`mariadb_k235480106058`) với cơ sở dữ liệu `btl_web` và quản trị dữ liệu thông qua giao diện web phpMyAdmin (`phpmyadmin_k235480106058`).
 
 <!-- Ảnh chụp Full-screen giao diện quản trị phpMyAdmin / MariaDB -->
-![alt text](9.png)
+![alt text](anh/9.png)
 
 ---
 
@@ -159,7 +159,7 @@ Khởi tạo dịch vụ cơ sở dữ liệu MariaDB (`mariadb_k235480106058`) 
 Thiết kế luồng xử lý RESTful API tại endpoint `/api/tacke` trên container `nodered_k235480106058` sử dụng các node `http in` (`GET /api/tacke`), `function` (`nodered/api_tacke.js` thực hiện lọc theo `?min=`, tìm kiếm theo `?q=`, sắp xếp `?sort=asc|desc`, phân loại & tính tổng/trung bình) và `http response` trả dữ liệu JSON về cho client.
 
 <!-- Ảnh chụp Full-screen luồng Node-RED và kết quả JSON trả về tại https://<DOMAIN_2>/api/tacke -->
-![alt text](5.png)
+![alt text](anh/5.png)
 
 ---
 
