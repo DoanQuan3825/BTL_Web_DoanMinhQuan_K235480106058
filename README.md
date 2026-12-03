@@ -127,7 +127,7 @@ server {
 ![alt text](image.png)
 
 <!-- Ảnh chụp Full-screen trình duyệt truy cập Website 1 qua tên miền phụ thật (hiển thị rõ URL và Taskbar) -->
-![alt text](7.png)
+anh/7.png
 <!-- Ảnh chụp Full-screen trình duyệt truy cập Website 2 qua tên miền phụ thật (hiển thị rõ URL và Taskbar) -->
 ![alt text](8.png)
 
@@ -213,8 +213,8 @@ server {
 ```
 
 <!-- Ảnh chụp Full-screen giao diện Website 2 gọi API thành công qua tên miền thật (hiển thị rõ URL, Taskbar và thông tin sinh viên) -->
-
 ![alt text](8-1.png)
+
 ---
 
 ### 2.4. Tổng kết và bài học kinh nghiệm (Bài tập 2)
