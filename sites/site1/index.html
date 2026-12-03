@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website 1 - Đoàn Minh Quân - K235480106058</title>
+<style>
+  :root{--ink:#16324f;--mint:#0f8b8d;--paper:#f3f7f8;--line:#c9d6dc;--white:#fff;--warn:#b42318}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  header{background:var(--ink);color:#fff;padding:28px 20px}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:1.7rem}
+  header p{margin:0;opacity:.85}
+  .sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:18px;border:1px solid rgba(255,255,255,.3);border-radius:6px}
+  .sv div{padding:10px 14px;border-right:1px solid rgba(255,255,255,.3)}
+  .sv div:last-child{border-right:0}
+  .sv small{display:block;opacity:.7;font-size:.78rem}
+  .sv b{font-size:1rem}
+  main{padding:26px 20px 60px}
+  .tool{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+  label{display:flex;flex-direction:column;font-size:.85rem;gap:4px}
+  input,select{padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--white)}
+  button{padding:9px 18px;border:0;border-radius:6px;background:var(--mint);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{filter:brightness(.92)}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7cc6c7;outline-offset:1px}
+  table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line)}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#e5eef1}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{padding:2px 9px;border-radius:99px;font-size:.8rem;border:1px solid var(--mint);color:var(--mint)}
+  #status{margin:12px 0;min-height:1.4em}
+  #status.err{color:var(--warn);font-weight:600}
+  .sum{margin-top:12px;font-weight:600}
+  footer{text-align:center;font-size:.85rem;color:#52697b;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Bảng tiền của sinh viên</h1>
+    <p>Website 1 - gọi API Node-RED qua Nginx reverse proxy</p>
+    <div class="sv">
+      <div><small>Họ và tên</small><b>Đoàn Minh Quân</b></div>
+      <div><small>Mã sinh viên</small><b>K235480106058</b></div>
+      <div><small>Lớp</small><b>K59KMT.01</b></div>
+      <div><small>Học phần</small><b>Phát triển ứng dụng web</b></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <form class="tool" id="f">
+    <label>Tìm theo tên <input id="q" placeholder="vd: David"></label>
+    <label>Tiền tối thiểu <input id="min" type="number" min="0" value="0"></label>
+    <label>Sắp xếp
+      <select id="sort"><option value="desc">Nhiều đến ít</option><option value="asc">Ít đến nhiều</option></select>
+    </label>
+    <button type="submit">Tải danh sách</button>
+  </form>
+  <div id="status" role="status">Đang tải...</div>
+  <table>
+    <thead><tr><th>Hạng</th><th>Tên</th><th class="num">Số tiền</th><th>Loại</th></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+  <div class="sum" id="sum"></div>
+</main>
+<footer>Đoàn Minh Quân - K235480106058</footer>
+<script>
+const $ = id => document.getElementById(id);
+async function taiDanhSach(){
+  const st = $("status"); st.className=""; st.textContent="Đang tải...";
+  const p = new URLSearchParams({min:$("min").value||0, sort:$("sort").value, q:$("q").value});
+  try{
+    // Đường dẫn tương đối -> cùng origin, không dính CORS / Mixed Content
+    const res = await fetch("/api/tacke?"+p.toString());
+    const data = await res.json();
+    if(!res.ok || data.ok!==1) throw new Error(data.msg||("Lỗi HTTP "+res.status));
+    const tb=$("body"); tb.innerHTML="";
+    data.dssv.forEach(sv=>{
+      const tr=document.createElement("tr");
+      [sv.hang, sv.name, sv.money.toLocaleString("vi-VN"), sv.loai].forEach((v,i)=>{
+        const td=document.createElement("td");
+        if(i===2) td.className="num";
+        if(i===3){const s=document.createElement("span");s.className="tag";s.textContent=v;td.appendChild(s);}
+        else td.textContent=v;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    st.textContent = data.dssv.length ? "Máy chủ trả về: "+data.msg : "Không có sinh viên nào khớp điều kiện lọc.";
+    $("sum").textContent = "Tổng: "+data.tong.toLocaleString("vi-VN")+"  |  Trung bình: "+data.trungbinh.toLocaleString("vi-VN");
+  }catch(e){
+    st.className="err"; st.textContent="Không gọi được API: "+e.message;
+  }
+}
+$("f").addEventListener("submit",e=>{e.preventDefault();taiDanhSach();});
+taiDanhSach();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# BTL Web - Đoàn Minh Quân - K235480106058
+name: btl_web_doanminhquan_k235480106058
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nginx_k235480106058
+    restart: unless-stopped
+    environment:
+      - DOMAIN_1=${DOMAIN_1}
+      - DOMAIN_2=${DOMAIN_2}
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - ./sites/site1:/usr/share/nginx/sites/site1:ro
+      - ./sites/site2:/usr/share/nginx/sites/site2:ro
+    depends_on:
+      - nodered
+    networks: [btlnet]
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered_k235480106058
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    volumes:
+      - ./nodered/data:/data
+    networks: [btlnet]
+
+  mariadb:
+    image: mariadb:11
+    container_name: mariadb_k235480106058
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD}
+      - MARIADB_DATABASE=${MARIADB_DATABASE}
+      - MARIADB_USER=${MARIADB_USER}
+      - MARIADB_PASSWORD=${MARIADB_PASSWORD}
+    volumes:
+      - ./mariadb/data:/var/lib/mysql
+    networks: [btlnet]
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin_k235480106058
+    restart: unless-stopped
+    environment:
+      - PMA_HOST=mariadb
+    depends_on:
+      - mariadb
+    networks: [btlnet]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared_k235480106058
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+    depends_on:
+      - nginx
+    networks: [btlnet]
+
+networks:
+  btlnet:
+    driver: bridge

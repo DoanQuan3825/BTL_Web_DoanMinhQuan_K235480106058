@@ -1,0 +1,57 @@
+[
+  {
+    "id": "tab_btl",
+    "type": "tab",
+    "label": "BTL_API_DoanMinhQuan_K235480106058",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "http_in_1",
+    "type": "http in",
+    "z": "tab_btl",
+    "name": "GET /api/tacke",
+    "url": "/api/tacke",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "fn_1"
+      ]
+    ]
+  },
+  {
+    "id": "fn_1",
+    "type": "function",
+    "z": "tab_btl",
+    "name": "Lọc - sắp xếp - thống kê",
+    "func": "// Function node: xử lý dữ liệu cho GET /api/tacke\n// Tham số: ?min=100  (lọc money >= min)  &sort=desc|asc  (mặc định desc)  &q=tu_khoa (tìm theo tên)\nconst q = msg.req.query || {};\nconst nguon = [\n    { name: \"Cốp\",   money: 123 },\n    { name: \"David\", money: 456 },\n    { name: \"Linh\",  money: 789 },\n    { name: \"Minh\",  money: 250 },\n    { name: \"Hà\",    money: 90 },\n    { name: \"Nam\",   money: 640 },\n    { name: \"Thảo\",  money: 310 }\n];\n\nconst min = q.min === undefined || q.min === \"\" ? 0 : Number(q.min);\nif (Number.isNaN(min)) {\n    msg.statusCode = 400;\n    msg.payload = { ok: 0, msg: \"Tham số min phải là số\", dssv: [] };\n    return msg;\n}\nconst sort = (q.sort === \"asc\") ? \"asc\" : \"desc\";\nconst tuKhoa = (q.q || \"\").toString().trim().toLowerCase();\n\n// 1) Lọc\nlet ds = nguon.filter(sv => sv.money >= min &&\n    (tuKhoa === \"\" || sv.name.toLowerCase().includes(tuKhoa)));\n\n// 2) Sắp xếp\nds.sort((a, b) => sort === \"asc\" ? a.money - b.money : b.money - a.money);\n\n// 3) Xếp hạng + phân loại theo số tiền\nds = ds.map((sv, i) => ({\n    name: sv.name,\n    money: sv.money,\n    hang: i + 1,\n    loai: sv.money >= 500 ? \"Giàu\" : (sv.money >= 200 ? \"Khá\" : \"Thường\")\n}));\n\n// 4) Thống kê\nconst tong = ds.reduce((s, sv) => s + sv.money, 0);\n\nmsg.statusCode = 200;\nmsg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\nmsg.payload = {\n    ok: 1,\n    msg: \"thành công\",\n    tong: tong,\n    trungbinh: ds.length ? Math.round(tong / ds.length) : 0,\n    dssv: ds\n};\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 100,
+    "wires": [
+      [
+        "http_res_1"
+      ]
+    ]
+  },
+  {
+    "id": "http_res_1",
+    "type": "http response",
+    "z": "tab_btl",
+    "name": "Trả JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 620,
+    "y": 100,
+    "wires": []
+  }
+]

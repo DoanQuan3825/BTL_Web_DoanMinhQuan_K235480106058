@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website 2 - Đoàn Minh Quân - K235480106058</title>
+<style>
+  :root{--bg:#eef0fb;--card:#fff;--ink:#23244a;--accent:#5b4bdb;--gold:#e6a700;--line:#d6d9f0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header{padding:30px 0 10px}
+  h1{margin:0;font-size:2rem}
+  .id{margin-top:12px;background:var(--card);border-left:6px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+  .id span{font-size:.8rem;color:#6a6c99;display:block}
+  .id b{font-size:1rem}
+  .top{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}
+  .stat{flex:1 1 200px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .stat span{font-size:.85rem;color:#6a6c99}
+  .stat b{display:block;font-size:1.8rem}
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .row{display:grid;grid-template-columns:90px 1fr 70px;gap:10px;align-items:center;margin:8px 0}
+  .bar{height:22px;background:#e4e6f7;border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .5s}
+  .bar i.top1{background:var(--gold)}
+  .row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+  .ctl{display:flex;gap:10px;align-items:center;margin:14px 0}
+  button{padding:8px 16px;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+  button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  button:focus-visible{outline:3px solid #a79ff0;outline-offset:2px}
+  #status{min-height:1.4em}
+  #status.err{color:#b42318;font-weight:700}
+  pre{background:#1f2040;color:#e6e8ff;padding:14px;border-radius:8px;overflow:auto;font-size:.82rem}
+  footer{text-align:center;color:#6a6c99;font-size:.85rem;padding:24px 0 40px}
+  @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Biểu đồ tiền sinh viên</h1>
+    <div class="id">
+      <div><span>Họ và tên</span><b>Đoàn Minh Quân</b></div>
+      <div><span>Mã sinh viên</span><b>K235480106058</b></div>
+      <div><span>Lớp</span><b>K59KMT.01</b></div>
+      <div><span>Học phần</span><b>Phát triển ứng dụng web</b></div>
+    </div>
+  </header>
+
+  <div class="top">
+    <div class="stat"><span>Số sinh viên</span><b id="n">-</b></div>
+    <div class="stat"><span>Tổng tiền</span><b id="tong">-</b></div>
+    <div class="stat"><span>Trung bình</span><b id="tb">-</b></div>
+  </div>
+
+  <div class="ctl">
+    <button id="b1" aria-pressed="true">Nhiều đến ít</button>
+    <button id="b2" aria-pressed="false">Ít đến nhiều</button>
+  </div>
+  <div id="status" role="status">Đang tải...</div>
+  <div class="chart" id="chart"></div>
+
+  <h3>JSON nhận từ API</h3>
+  <pre id="raw">...</pre>
+</div>
+<footer>Website 2 - Đoàn Minh Quân - K235480106058</footer>
+<script>
+const $ = id => document.getElementById(id);
+let sort = "desc";
+async function tai(){
+  const st=$("status"); st.className=""; st.textContent="Đang tải...";
+  try{
+    const res = await fetch("/api/tacke?sort="+sort);   // qua Nginx proxy_pass -> Node-RED
+    const data = await res.json();
+    if(!res.ok || data.ok!==1) throw new Error(data.msg||("Lỗi HTTP "+res.status));
+    $("raw").textContent = JSON.stringify(data,null,2);
+    $("n").textContent = data.dssv.length;
+    $("tong").textContent = data.tong.toLocaleString("vi-VN");
+    $("tb").textContent = data.trungbinh.toLocaleString("vi-VN");
+    const max = Math.max(...data.dssv.map(s=>s.money),1);
+    const ch=$("chart"); ch.innerHTML="";
+    data.dssv.forEach(sv=>{
+      const r=document.createElement("div"); r.className="row";
+      const a=document.createElement("span"); a.textContent=sv.name;
+      const b=document.createElement("div"); b.className="bar";
+      const i=document.createElement("i"); b.appendChild(i);
+      if(sv.money===max) i.className="top1";
+      const m=document.createElement("em"); m.textContent=sv.money;
+      r.append(a,b,m); ch.appendChild(r);
+      requestAnimationFrame(()=>{i.style.width=(sv.money/max*100)+"%";});
+    });
+    st.textContent="Máy chủ trả về: "+data.msg;
+  }catch(e){
+    st.className="err"; st.textContent="Không gọi được API: "+e.message;
+  }
+}
+function chon(s){
+  sort=s; $("b1").setAttribute("aria-pressed",s==="desc"); $("b2").setAttribute("aria-pressed",s==="asc"); tai();
+}
+$("b1").onclick=()=>chon("desc"); $("b2").onclick=()=>chon("asc");
+tai();
+</script>
+</body>
+</html>
