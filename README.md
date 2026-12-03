@@ -26,7 +26,7 @@ docker --version && docker compose version
 
 <!-- Chụp toàn màn hình (Full-screen) hiển thị URL/Terminal + Taskbar ngày giờ hệ thống, kéo thả ảnh trực tiếp vào khung soạn thảo README trên GitHub để thay thế dòng dưới -->
 
-![alt text](1-1.png)
+![alt text](1.png)
 
 ---
 
@@ -102,7 +102,7 @@ networks:
 
 <!-- Ảnh chụp Full-screen lệnh docker compose up -d và docker compose ps -->
 
-![alt text](4.png)
+![alt text](anh/6.png)
 ---
 
 ### 1.3. Cấu hình Nginx Virtual Host & Cloudflare Tunnel
