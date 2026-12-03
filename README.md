@@ -25,7 +25,8 @@ docker --version && docker compose version
 ```
 
 <!-- Chụp toàn màn hình (Full-screen) hiển thị URL/Terminal + Taskbar ngày giờ hệ thống, kéo thả ảnh trực tiếp vào khung soạn thảo README trên GitHub để thay thế dòng dưới -->
-![Minh chứng cài đặt môi trường Linux và Docker Compose](images/bt1_env_docker.png)
+
+![alt text](1-1.png)
 
 ---
 
