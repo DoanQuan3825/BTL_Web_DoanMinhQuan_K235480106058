@@ -101,12 +101,12 @@ networks:
 ```
 
 <!-- Ảnh chụp Full-screen lệnh docker compose up -d và docker compose ps -->
-![Minh chứng khởi chạy 5 container Docker Compose](images/bt1_docker_compose_ps.png)
 
+![alt text](4.png)
 ---
 
 ### 1.3. Cấu hình Nginx Virtual Host & Cloudflare Tunnel
-Cấu hình Nginx phục vụ 02 website độc lập (`${DOMAIN_1}` và `${DOMAIN_2}`) thông qua cơ chế template và kết nối Cloudflare Tunnel (`cloudflared_k235480106058`) định tuyến công khai từ Internet về `http://nginx:80`. Cả 02 website đều hiển thị đầy đủ thông tin định danh của sinh viên (**Đoàn Minh Quân – K235480106058 – Lớp – Tên học phần**).
+Cấu hình Nginx phục vụ 02 website độc lập (web1.local và web2.local) và kết nối Cloudflare Tunnel (tunnel-doanminhquan) cho tên miền https://web1.quank23tnut.id.vn/ và https://web2.quank23tnut.id.vn/
 
 ```nginx
 # nginx/templates/site1.conf.template
@@ -124,7 +124,7 @@ server {
 ```
 
 <!-- Ảnh chụp Full-screen cấu hình Public Hostnames trên Cloudflare Zero Trust -->
-![Minh chứng cấu hình Cloudflare Tunnel](images/bt1_cloudflare_tunnel.png)
+![alt text](image.png)
 
 <!-- Ảnh chụp Full-screen trình duyệt truy cập Website 1 qua tên miền phụ thật (hiển thị rõ URL và Taskbar) -->
 ![Minh chứng vận hành Website 1 qua tên miền thật](images/bt1_web1_browser.png)
