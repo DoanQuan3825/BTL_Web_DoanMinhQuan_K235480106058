@@ -7,8 +7,8 @@
 - **Tên học phần:** Lập trình Web
 - **Repository:** `BTL_Web_DoanMinhQuan_K235480106058`
 - **Tên miền triển khai thực tế (Cloudflare Tunnel):**
-  - **Website 1 (Bài tập 1):** `https://web1.tenmiencuaban.id.vn`
-  - **Website 2 (Bài tập 2):** `https://web2.tenmiencuaban.id.vn`
+  - **Website 1 (Bài tập 1):** `https://web1.quank23tnut.id.vn/`
+  - **Website 2 (Bài tập 2):** `https://web2.quank23tnut.id.vn/`
 
 ---
 
@@ -127,10 +127,9 @@ server {
 ![alt text](image.png)
 
 <!-- Ảnh chụp Full-screen trình duyệt truy cập Website 1 qua tên miền phụ thật (hiển thị rõ URL và Taskbar) -->
-![Minh chứng vận hành Website 1 qua tên miền thật](images/bt1_web1_browser.png)
-
+![alt text](7.png)
 <!-- Ảnh chụp Full-screen trình duyệt truy cập Website 2 qua tên miền phụ thật (hiển thị rõ URL và Taskbar) -->
-![Minh chứng vận hành Website 2 qua tên miền thật](images/bt1_web2_browser.png)
+![alt text](8.png)
 
 ---
 
@@ -160,9 +159,7 @@ Khởi tạo dịch vụ cơ sở dữ liệu MariaDB (`mariadb_k235480106058`) 
 Thiết kế luồng xử lý RESTful API tại endpoint `/api/tacke` trên container `nodered_k235480106058` sử dụng các node `http in` (`GET /api/tacke`), `function` (`nodered/api_tacke.js` thực hiện lọc theo `?min=`, tìm kiếm theo `?q=`, sắp xếp `?sort=asc|desc`, phân loại & tính tổng/trung bình) và `http response` trả dữ liệu JSON về cho client.
 
 <!-- Ảnh chụp Full-screen luồng Node-RED và kết quả JSON trả về tại https://<DOMAIN_2>/api/tacke -->
-![Minh chứng luồng Backend API trên Node-RED](images/bt2_nodered_flow.png)
-
-![Minh chứng kiểm thử endpoint API JSON qua tên miền thật](images/bt2_api_json_browser.png)
+![alt text](5.png)
 
 ---
 
@@ -216,8 +213,8 @@ server {
 ```
 
 <!-- Ảnh chụp Full-screen giao diện Website 2 gọi API thành công qua tên miền thật (hiển thị rõ URL, Taskbar và thông tin sinh viên) -->
-![Minh chứng giao diện Web Bài tập 2 gọi API thành công](images/bt2_web2_fetch_browser.png)
 
+![alt text](8-1.png)
 ---
 
 ### 2.4. Tổng kết và bài học kinh nghiệm (Bài tập 2)
