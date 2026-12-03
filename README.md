@@ -213,7 +213,7 @@ server {
 ```
 
 <!-- Ảnh chụp Full-screen giao diện Website 2 gọi API thành công qua tên miền thật (hiển thị rõ URL, Taskbar và thông tin sinh viên) -->
-![alt text](8-1.png)
+![alt text](anh/8-1.png)
 
 ---
 
